@@ -52,7 +52,7 @@
             align-items: center; 
             gap: 6px; 
             height: 26px; 
-            min-width: 150px; 
+            min-width: 195px; 
             flex-shrink: 0; 
         }
         .action-bar {
@@ -128,7 +128,6 @@
                 padding: 0 !important; 
                 display: block !important;
             } 
-            /* Sembunyikan total semua elemen kontrol, gelombang, shift, dan label halaman */
             .no-print,
             .control-panel, 
             .control-panel *, 
@@ -265,7 +264,7 @@
         fullData.forEach(p => {
             const gel = p['GELOMBANG'] || '?';
             const shift = p['SHIFT'] || '?';
-            const key = `${gel}-${shift}`;
+            const key = `${gel}|${shift}`;
             
             if (!groupedData[key]) groupedData[key] = [];
             groupedData[key].push(p);
@@ -274,9 +273,10 @@
         const container = document.getElementById('shift-container');
         container.innerHTML = '';
         Object.keys(groupedData).sort().forEach(k => {
+            const [gelText, shiftText] = k.split('|');
             const label = document.createElement('label');
             label.className = 'cb-item';
-            label.innerHTML = `<input type="checkbox" name="chk-shift" value="${k}"> Gel ${k.replace('-', ' - SFT ')} (${groupedData[k].length})`;
+            label.innerHTML = `<input type="checkbox" name="chk-shift" value="${k}"> ${gelText} - ${shiftText} (${groupedData[k].length})`;
             container.appendChild(label);
         });
     }

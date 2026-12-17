@@ -302,11 +302,12 @@
 
     function renderPages(participants) {
         const perPage = 6;
+        const totalPages = Math.ceil(participants.length / perPage);
         for (let i = 0; i < participants.length; i += perPage) {
             const pageIdx = Math.floor(i / perPage) + 1;
             const label = document.createElement('div');
             label.className = 'page-label no-print';
-            label.innerText = `HALAMAN ${pageIdx}`;
+            label.innerText = `HALAMAN ${pageIdx} DARI ${totalPages}`;
             document.getElementById('main-output').appendChild(label);
 
             const page = document.createElement('div');
